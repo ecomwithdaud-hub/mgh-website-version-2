@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// Runs before anything draws, so the page never flashes in the wrong theme or direction
+(function (d) {
+  var lang = (location.pathname.match(/^\/(ur|ar)(?=\/|$)/) || [])[1], theme;
+  if (lang) { d.lang = lang; d.dir = 'rtl'; }
+  try { theme = localStorage.getItem('mgh-theme'); } catch (e) {}
+  d.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})(document.documentElement);
+</script>
+<!--meta-->
+<title>MGH Pakistan, Mangla Lake</title>
+<!--/meta-->
+<meta name="theme-color" content="#0d3b3f">
+<link rel="icon" type="image/png" href="/assets/mgh.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&family=Amiri:wght@700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
